@@ -105,8 +105,8 @@ nav a.here:after,.switches button[aria-pressed=true]:after,.source-links a:after
 .source-links a,.timeline a{display:inline-block;position:relative;font-size:1rem;font-weight:600;padding:4px 0 6px;color:var(--ink)}
 /* The résumé has dates for education and separate undated internship entries. */
 .about{align-items:start;gap:7%}
-.photo{position:sticky;top:116px;border-radius:15px}
-.photo img{aspect-ratio:.79;object-position:50% 21%}
+.photo{position:sticky;top:116px;border-radius:15px;background:#101012;isolation:isolate}
+.photo img{aspect-ratio:3/4;object-position:50% 0}
 .journey{margin-top:33px}
 .journey>h3{font-size:clamp(1.55rem,2.15vw,2rem)}
 .journey .switches{margin-top:8px}
@@ -130,7 +130,7 @@ nav a.here:after,.switches button[aria-pressed=true]:after,.source-links a:after
  }
 }
 @keyframes draw-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes portrait-depth{from{transform:translateY(-2.2%) scale(1.055)}to{transform:translateY(2.2%) scale(1.055)}}
+@keyframes portrait-depth{from{transform:translateY(-1%) scale(1.025)}to{transform:translateY(1%) scale(1.025)}}
 @keyframes close-page{from{transform:translateY(24px)}to{transform:none}}
 @supports(interpolate-size:allow-keywords){
  @media(prefers-reduced-motion:no-preference){
@@ -176,8 +176,8 @@ nav a.here:after,.switches button[aria-pressed=true]:after,.source-links a:after
  .responses{display:flex;flex-direction:column-reverse;gap:29px;padding:26px 0 0}
  .questions button{font-size:1rem}
  .about{grid-template-columns:1fr;gap:30px}
- .photo{position:relative;top:auto}
- .photo img{aspect-ratio:1.15;object-position:50% 18%}
+ .photo{position:relative;top:auto;width:100%;max-width:465px;justify-self:center}
+ .photo img{aspect-ratio:1/1.04;object-position:50% 0}
  .journey{margin-top:28px}
  .timeline{padding-left:24px}
  .timeline summary{min-height:80px}

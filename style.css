@@ -75,7 +75,7 @@ body:has(.portrait.dragging){cursor:grabbing;user-select:none}
 .portrait .rendered .face{visibility:hidden}
 .portrait .float{pointer-events:none}
 .portrait .joint{position:relative;transform-origin:50% 74%}
-.portrait .reverse{position:absolute;width:82%;height:82%;top:9%;left:9%;object-fit:cover;object-position:center 20%;transform:rotateY(180deg) translateZ(1px);border-radius:100%;border:6px solid #f5f4f2}
+.portrait .reverse{position:absolute;width:86%;height:86%;top:7%;left:7%;object-fit:cover;object-position:50% 0;transform:rotateY(180deg) translateZ(1px);border-radius:50%;border:2px solid #e00040;background-color:#101012;box-shadow:0 0 0 5px #141416,0 8px 25px #0006}
 .float,.joint,.flip{display:block;transform-style:preserve-3d}
 .float{animation:drift 5.7s ease-in-out infinite;transform-origin:50% 76%}
 .portrait:is(.dragging,.flipped,.sleep) .float{animation-play-state:paused}

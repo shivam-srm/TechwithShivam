@@ -4,7 +4,7 @@
 
 This is my personal portfolio. Try a project, draw a number in the AI lab, or tap a key to see where I used a technology.
 
-[Résumé](Shivam_Rai_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/shivam-rai654/) · [GitHub](https://github.com/shivam-srm)
+[Live portfolio](https://shivam-rai-portfolio.determinedpistachio8.chatgpt.site) · [Résumé](Shivam_Rai_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/shivam-rai654/) · [GitHub](https://github.com/shivam-srm)
 
 ## Run locally
 
@@ -56,7 +56,7 @@ OPENBLAS_NUM_THREADS=2 python tools/train_digits.py "$samples/package"
 - [index.html](index.html) holds the page content, timeline, dialogs and accessible controls.
 - [style.css](style.css) and [experience.css](experience.css) define typography, responsive layouts, drawing controls and motion.
 - [entrance.js](entrance.js), [puppet.js](puppet.js) and [scene.js](scene.js) animate the wordmark, portrait and keyboard. Three.js loads when WebGL 2 is available. CSS keeps the controls usable without WebGL.
-- [site.js](site.js) handles navigation, project demos, role switching and contact. [interactions.js](interactions.js) handles section reveals, magnetic buttons and touch feedback.
+- [site.js](site.js) handles navigation, project demos, role switching and contact. [interactions.js](interactions.js) handles section reveals, frosted transitions, magnetic buttons and touch feedback.
 - [playground.js](playground.js), [digit-model.js](digit-model.js) and [portfolio-search.js](portfolio-search.js) implement the two local experiments.
 
 ## Deployment and checks

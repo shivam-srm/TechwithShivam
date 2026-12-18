@@ -1,27 +1,54 @@
-/* Frosted navigation. Only a narrow band samples the scrolling content. */
+/* Keep the focus on the content. Only the viewport edges sample the page. */
 :root{--nav:712px}
-.navbar{border-color:#ffffff23;background:linear-gradient(160deg,#ffffff0d,transparent 52%),#1d1d20db;box-shadow:inset 0 1px #ffffff10,0 10px 35px #0004}
+.navbar{border-color:#ffffff26;background:linear-gradient(155deg,#ffffff12,transparent 42%),#1d1d20ee;box-shadow:inset 0 1px #ffffff14,0 10px 35px #0004}
 .scrolled .navbar{width:min(654px,92vw)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .navbar{background-color:#1c1c20ad;backdrop-filter:blur(25px) saturate(150%);-webkit-backdrop-filter:blur(25px) saturate(150%)}
- .scrolled .navbar{background-color:#1a1a1dc4}
- body:before{content:"";position:fixed;left:0;top:0;width:100%;height:92px;pointer-events:none;z-index:19;opacity:0;background:#1010127d;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);mask-image:linear-gradient(#000 0%,#0009 44%,transparent);-webkit-mask-image:linear-gradient(#000 0%,#0009 44%,transparent);transition:opacity .45s}
- body.scrolled:before{opacity:1}
- dialog::backdrop{background:#07070b91;backdrop-filter:blur(16px) saturate(80%);-webkit-backdrop-filter:blur(16px) saturate(80%)}
+ .navbar,.scrolled .navbar{
+  background-color:#1c1c20a6;
+  -webkit-backdrop-filter:blur(26px) saturate(145%);
+  backdrop-filter:blur(26px) saturate(145%);
+ }
+ dialog::backdrop{background:#07070b99;-webkit-backdrop-filter:blur(18px) saturate(72%);backdrop-filter:blur(18px) saturate(72%)}
+ @supports ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))){
+  body::before,body::after,.belt-window::before,.belt-window::after{
+   content:"";position:fixed;inset:0 0 auto;z-index:19;height:112px;pointer-events:none;
+   -webkit-mask-image:linear-gradient(var(--edge,to bottom),#000 0%,#000a 35%,#0003 72%,transparent);
+   mask-image:linear-gradient(var(--edge,to bottom),#000 0%,#000a 35%,#0003 72%,transparent);
+   -webkit-backdrop-filter:blur(var(--softness,14px));backdrop-filter:blur(var(--softness,14px));
+  }
+  body::before,body::after{background:#1414168a;opacity:0;transition:opacity .38s var(--ease)}
+  body::after{--edge:to top;--softness:7px;inset:auto 0 0;height:clamp(24px,5vh,54px);background:#14141659}
+  body.scrolled::before,body.scrolled:not(:has(footer :focus-visible))::after{opacity:1}
+  body:has(dialog[open])::before,body:has(dialog[open])::after{visibility:hidden}
+  .belt-window{position:relative;isolation:isolate}
+  .belt-window::before,.belt-window::after{--softness:5px;--edge:to right;position:absolute;height:auto;inset:0 auto 0 0;width:9%;z-index:1}
+  .belt-window::after{--edge:to left;inset:0 0 0 auto}
+ }
  @media(max-width:760px){
-  .navbar{backdrop-filter:blur(15px) saturate(135%);-webkit-backdrop-filter:blur(15px) saturate(135%)}
-  body:before{height:69px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .navbar,.scrolled .navbar{-webkit-backdrop-filter:blur(17px) saturate(130%);backdrop-filter:blur(17px) saturate(130%)}
+  body::before{height:84px;--softness:9px}
+  body::after{height:24px;--softness:4px}
+  .belt-window::before,.belt-window::after{width:12%;--softness:3px}
+  dialog::backdrop{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+  .menu-open::before{content:"";position:fixed;inset:0;height:100%;z-index:19;opacity:1;pointer-events:auto;background:#10101280;
+    -webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .menu-open::after{display:none}
+  .menu-open nav{background:#212124e6;box-shadow:inset 0 1px #ffffff10,0 22px 48px #0005}
  }
 }
 @media(prefers-reduced-motion:no-preference){
  dialog[open]::backdrop{animation:defocus .35s var(--ease)}
  .intro h1{transition:filter .66s var(--ease)}
  .introducing:not(.unveiling) .intro h1{filter:blur(7px)}
+ .unveiling .summary,.unveiling .actions{animation-name:resolve-details}
+ .menu-open nav{animation:resolve-details .32s var(--ease)}
 }
+@keyframes resolve-details{from{opacity:0;filter:blur(6px);translate:0 9px}to{opacity:1;filter:none;translate:0 0}}
 @keyframes defocus{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-transparency:reduce){
- .navbar,.scrolled .navbar{background:#222225}body:before{display:none}
+@media(prefers-reduced-motion:reduce){body::before,body::after{transition:none}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ .navbar,.scrolled .navbar,.menu-open nav{background:#222225;-webkit-backdrop-filter:none;backdrop-filter:none}
+ body::before,body::after,.belt-window::before,.belt-window::after{display:none}
  dialog::backdrop{background:#08080aea;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 nav a{position:relative}

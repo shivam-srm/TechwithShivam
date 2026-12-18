@@ -37,8 +37,8 @@
 <script type="module" src="playground.js"></script>
 </head>
 <body id="top">
-<div id="entrance" aria-hidden="true">
- <div class="veil">
+<div id="entrance">
+ <div class="veil" aria-hidden="true">
   <div class="signature">
    <div class="wordmark">
     <span class="given"><b>S</b><b>H</b><b>I</b><b>V</b><b>A</b><b>M</b></span>
@@ -47,6 +47,7 @@
    <div class="meter"><span class="meter-track"><i></i></span><span class="percent"><span>00</span><i>%</i></span></div>
   </div>
  </div>
+ <button type="button" class="intro-sound" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" class="sound-bars"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg><span>Play with sound</span></button>
 </div>
 <a class="skip" href="#work">Skip to work</a>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -94,6 +95,7 @@
      <button type="button" class="choice-role" aria-label="Full Stack Developer" aria-pressed="true"></button>
      <button type="button" class="choice-role" aria-label="Generative AI Engineer" aria-pressed="false"></button>
      <button type="button" class="playback" aria-label="Pause role animation"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pause-bars" d="M4 2H6.5V14H4ZM9.5 2H12V14H9.5Z"/><path class="play-arrow" d="M4 2L14 8L4 14Z"/></svg></button>
+     <button class="replay-intro" type="button" hidden aria-label="Replay intro with sound" title="Replay intro with sound"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" class="sound-bars"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg></button>
     </div>
    </div>
    <div class="actions"><a class="button primary resume" href="Shivam_Rai_Resume.pdf" download="Shivam_Rai_Resume.pdf"><svg class="icon"><use href="#download"/></svg> Download résumé</a>

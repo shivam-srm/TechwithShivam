@@ -225,3 +225,20 @@ nav a.here:after,.switches button[aria-pressed=true]:after,.source-links a:after
  .paper{max-width:355px}
  #ink{aspect-ratio:1.4}
 }
+
+/* The short sound is optional. Its controls stay clear of the progress meter. */
+.sound-bars{fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round}
+.intro-sound:not([hidden]){
+ position:absolute;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));
+ left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;
+ gap:10px;min-height:44px;min-width:158px;white-space:nowrap;
+ font:540 .95rem/1.3 DM,sans-serif;letter-spacing:-.02em;color:#efeff0;
+}
+.intro-sound .sound-bars{color:#ff2a61}
+.intro-sound.playing .sound-bars{animation:intro-beat .44s ease-in-out infinite alternate}
+.replay-intro:not([hidden]){display:grid;place-items:center;width:40px;height:36px;color:#c1c1c5;transition:color .2s ease}
+.replay-intro:is(:hover,:focus-visible){color:#ff4778}
+@keyframes intro-beat{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@media(max-width:760px){.replay-intro:not([hidden]){height:44px;width:44px}}
+@media(max-height:420px){.intro-sound:not([hidden]){bottom:max(3px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.intro-sound.playing .sound-bars{animation:none}}

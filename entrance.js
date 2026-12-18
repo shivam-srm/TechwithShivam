@@ -5,6 +5,8 @@
   if(!template)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const supported=typeof Audio==='function' && !!template.animate;
+  // Reuse a single media element so a replay uses the already buffered cue.
+  const clip=supported ? new Audio() : null;
   const key='shivam-intro-muted';
   let muted=false,active=null;
   try{muted=localStorage.getItem(key)==='1'}catch{}
@@ -44,44 +46,51 @@
     const ease='cubic-bezier(.72,0,.15,1)';
     const lift='cubic-bezier(.22,.72,.2,1)';
     let frame=0,finished=false,assetsReady=explicit;
-    let track=null,late=0;
+    let startTime=null,playing=false,blocked=false,attempt=0;
     active=finish;
     clearTimeout(window.introFallback);
     const failSafe=setTimeout(finish,3400);
     function setSound(on){
-      if(!sound||!supported)return;
-      sound.hidden=false;
+      playing=on;
+      if(!sound||!clip)return;
+      sound.hidden=!!clip.error;
       sound.classList.toggle('playing',on);
-      sound.querySelector('span').textContent=on?'Mute':'Play with sound';
+      sound.querySelector('span').textContent=on?'Mute':muted?'Unmute':'Tap anywhere for sound';
     }
     function stopSound(){
-      clearTimeout(late);
-      track?.pause();
-      track=null;
+      ++attempt;
+      clip?.pause();
+      playing=false;
+    }
+    function prepare(){
+      if(!clip||clip.getAttribute('src'))return;
+      clip.preload='auto';
+      clip.src='assets/intro.mp3';
+    }
+    function position(){
+      // A late start should join the reveal without restarting it.
+      if(startTime===null||!clip.readyState)return;
+      const elapsed=(performance.now()-startTime)/1000;
+      if(Math.abs(clip.currentTime-elapsed)>.12){
+        try{clip.currentTime=Math.min(elapsed,clip.duration||elapsed)}catch{}
+      }
     }
     function play(){
-      if(!supported||document.hidden)return;
-      // Call play synchronously on a replay tap, including on mobile Safari.
-      // A blocked or slow audio request must never delay the artwork.
+      if(!clip||document.hidden||finished)return;
+      const id=++attempt;
+      blocked=false;
+      function denied(error){
+        if(finished||id!==attempt)return;
+        blocked=error.name==='NotAllowedError';
+        setSound(false);
+      }
       try{
-        const clip=new Audio('assets/intro.mp3');
-        track=clip;
-        function silent(){
-          if(finished||track!==clip)return;
-          stopSound();
-          if(clip.error)sound.hidden=true;
-          else setSound(false);
-        }
-        clip.addEventListener('playing',()=>{
-          if(finished||track!==clip){clip.pause();return}
-          clearTimeout(late);
-          setSound(true);
-          if(explicit)saveMute(false);
-        },opts);
-        clip.addEventListener('error',silent,opts);
-        late=setTimeout(silent,420);
-        clip.play()?.catch(silent);
-      }catch{stopSound();setSound(false)}
+        prepare();
+        position();
+        // Request audible playback immediately. Only an active preloader
+        // can retry after a browser's autoplay refusal.
+        clip.play()?.catch(denied);
+      }catch(error){denied(error)}
     }
     function finish(reason){
       if(finished)return;
@@ -90,9 +99,8 @@
       clearTimeout(failSafe);
       cancelAnimationFrame(frame);
       listeners.abort();
-      clearTimeout(late);
-      // Let only the short natural decay of an on-time cue finish.
-      if(reason!=='complete'||(track&&track.currentTime<1.91))stopSound();
+      // Cancel pending playback too, so a slow connection can't start it later.
+      if(reason!=='complete'||!playing||clip.currentTime<1.91)stopSound();
       const restoreFocus=document.activeElement===sound;
       screen.remove();
       root.classList.remove('unveiling');
@@ -102,24 +110,46 @@
       document.dispatchEvent(new Event('introready'));
     }
     if(reduce.matches||!signature.animate||document.hidden||(!explicit&&scrollY>5)){finish();return}
+    if(clip){
+      clip.addEventListener('playing',()=>{
+        if(clip.paused||(muted&&!explicit))return;
+        position();
+        blocked=false;
+        setSound(true);
+        if(explicit)saveMute(false);
+      },{signal:listeners.signal});
+      clip.addEventListener('error',()=>{
+        blocked=false;
+        stopSound();
+        sound.hidden=true;
+      },opts);
+      // Buffer while the display font loads. Sound never gates the reveal.
+      if(!muted||explicit)prepare();
+    }
     sound?.addEventListener('click',event=>{
       event.stopPropagation();
-      if(track){
+      if(playing){
         saveMute(true);
         stopSound();
         setSound(false);
       }else{
-        const keyboard=event.detail===0;
-        replaySound();
-        if(keyboard)document.querySelector('#entrance .intro-sound:not([hidden])')?.focus({preventScroll:true});
+        saveMute(false);
+        play();
       }
     },{signal:listeners.signal});
-    screen.addEventListener('click',finish,opts);
+    function tap(){
+      if(blocked&&!muted)play();
+      else finish();
+    }
+    screen.addEventListener('click',tap,{signal:listeners.signal});
     window.addEventListener('keydown',event=>{
       if(event.key==='Tab'&&document.activeElement!==sound&&!event.shiftKey&&sound&&!sound.hidden){
         event.preventDefault();sound.focus({preventScroll:true});return;
       }
-      if(event.target===sound&&[' ','Enter'].includes(event.key))return;
+      if([' ','Enter'].includes(event.key)){
+        if(event.target===sound)return;
+        if(blocked&&!muted){event.preventDefault();play();return}
+      }
       finish();
     },{signal:listeners.signal});
     window.addEventListener('wheel',finish,{...opts,passive:true});
@@ -167,7 +197,7 @@
       meter.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],
         {duration:300,delay:280,easing:lift,fill:'both'});
       signature.classList.add('ready');
-      const startTime=performance.now();
+      startTime=performance.now();
       if(explicit||!muted)play();
       else setSound(false);
       let passTime=0;

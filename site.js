@@ -242,10 +242,19 @@ const controls=one('.role-controls');
 const choices=all('.choice-role',controls);
 const playback=one('.playback',controls);
 let currentRole=0, roleTimer, inIntro=true, paused=motion.matches;
+const roleDuration=4400;
+let roleProgress;
 function queueRole(){
   clearTimeout(roleTimer);
+  roleProgress?.cancel();
   if(!paused && inIntro && !document.documentElement.classList.contains('introducing') && !document.hidden && !project.open && !contact.open){
-    roleTimer=setTimeout(()=>displayRole(1-currentRole),4400);
+    roleTimer=setTimeout(()=>displayRole(1-currentRole),roleDuration);
+    if(!motion.matches){
+      roleProgress=choices[currentRole].animate?.(
+        [{backgroundSize:'0px 3px'},{backgroundSize:'32px 3px'}],
+        {duration:roleDuration,easing:'linear',fill:'forwards'}
+      );
+    }
   }
 }
 function displayRole(index){

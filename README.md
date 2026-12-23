@@ -4,15 +4,15 @@
 
 This is my personal portfolio. Try a project, draw a number in the AI lab, or tap a key to see where I used a technology.
 
-[Live portfolio](https://shivam-rai-portfolio.determinedpistachio8.chatgpt.site) · [Résumé](Shivam_Rai_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/shivam-rai654/) · [GitHub](https://github.com/shivam-srm)
+[Live portfolio](https://shivam-rai-portfolio.determinedpistachio8.chatgpt.site) · [Résumé](https://shivam-rai-portfolio.determinedpistachio8.chatgpt.site/Shivam_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/shivam-rai654/) · [GitHub](https://github.com/shivam-srm)
 
 ## Run locally
 
 Use any static HTTP server. No build step, database or API key is required.
 
 ```sh
-git clone https://github.com/shivam-srm/TechwithShivam2.git
-cd TechwithShivam2
+git clone https://github.com/shivam-srm/TechwithShivam.git
+cd TechwithShivam
 python3 -m http.server 8000
 ```
 
@@ -22,12 +22,16 @@ Open [localhost:8000](http://localhost:8000). On Windows, `py -m http.server 800
 
 | Section | Try it |
 | --- | --- |
-| Intro | Drag the portrait sideways and release it. Tap to see the photo. Pause or change the rotating role. |
-| Selected work | Revoke access to a sample file in ShareVault, walk through a prepared ReviewPilot code review, search the Cognora notes or inspect Bloemed’s catalog preview. |
+| Intro | Drag the portrait sideways and release it. Tap to see the photo. Pause or change the rotating role. Open ShareVault or ReviewPilot directly from the introduction. |
+| Selected work | Switch between **Covers** and **Interfaces**. Revoke access to a sample file in ShareVault, walk through a prepared ReviewPilot code review, search the Cognora notes or inspect Bloemed’s catalog preview. |
 | AI playground | Draw a single digit, undo a stroke or cycle through examples. Compare the top three predictions. |
 | Ask my portfolio | Ask “Where have you interned?” and follow the answer to the career timeline. The search ranks local notes by keyword rarity and spelling similarity. |
 | Skills | Switch between AI engineering and full-stack development. Each keyboard key opens a project-specific explanation. |
 | About | Expand milestones and internships for additional details and related work. |
+
+The covers are custom 3D renders exported as transparent WebP files. A combination safe represents guest access, a cluster of keys represents code review, a notebook represents research and a tablet shows the catalog. Switch to **Interfaces** to see the UI previews. Both views open the same demos.
+
+The intro attempts sound automatically. If the browser blocks audio, tap during the intro or use the waveform beside the role controls to replay it. Reduced motion skips the intro.
 
 The project demos use local examples. The contact form opens an email draft in the visitor’s mail app. It does not submit messages to a backend.
 
@@ -61,7 +65,7 @@ OPENBLAS_NUM_THREADS=2 python tools/train_digits.py "$samples/package"
 
 ## Deployment and checks
 
-Static hosts can serve the repository root. For GitHub Pages, choose **Deploy from a branch**, then **main** and **/(root)** under Settings → Pages. All runtime paths are relative. Direct links include `#work`, `#playground`, `#ask`, `#skills`, `#milestones` and `#internships`.
+Static hosts can serve the repository root. For GitHub Pages, choose **Deploy from a branch**, then **main** and **/(root)** under Settings → Pages. All runtime paths are relative. Direct links include `#work`, `#project/sharevault`, `#project/reviewpilot`, `#playground`, `#ask`, `#skills`, `#milestones` and `#internships`.
 
 Check narrow screens, keyboard navigation, reduced motion and WebGL fallback after visual changes. Test the résumé link, the first freehand stroke after an example, and the timeline link in search results.
 

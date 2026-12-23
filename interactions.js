@@ -89,7 +89,7 @@ if('IntersectionObserver' in window){
   all('main section h2,.project,.workbench,.board,.photo,.journey,.end-actions').forEach(el=>observer.observe(el));
 }
 // Damp pointer displacement and return to the original button centre on leave.
-const targets=all('.navbar .talk,.resume,.section-title .quiet,.end .primary,.socials a,.question-line button,.stack-choices button,.switches button,.text-copy,.choice button');
+const targets=all('.navbar .talk,.explore,.resume,.section-title .quiet,.end .primary,.socials a,.question-line button,.stack-choices button,.switches button,.text-copy,.choice button');
 let current=null,frame=0,x=0,y=0;
 function pull(){
   frame=0;
@@ -133,3 +133,19 @@ document.addEventListener('pointerdown',e=>{
     {scale:1,translate:'0 0'}
   ],{duration:340});
 },{passive:true});
+
+// Both views open the same demo, so a switch never changes focus or the URL.
+const gallery=$('.gallery-controls');
+const views=all('button',gallery);
+gallery.hidden=false;
+for(const view of views){
+  view.addEventListener('click',()=>{
+    $('#work').classList.toggle('show-ui',view.dataset.view==='ui');
+    views.forEach(btn=>btn.setAttribute('aria-pressed',String(view===btn)));
+  });
+}
+for(const cover of all('.artifact')){
+  function fallback(){cover.parentNode.classList.add('no-cover')}
+  cover.addEventListener('error',fallback,{once:true});
+  if(cover.complete&&!cover.naturalWidth)fallback();
+}
